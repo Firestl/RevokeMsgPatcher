@@ -17,7 +17,7 @@ namespace RevokeMsgPatcher
             {
                 Apps = AppConfig(),
                 LatestVersion = "2.1",
-                PatchVersion = 20260816,
+                PatchVersion = 20260821,
                 Notice = "",
                 NoticeUrl = "",
             };
@@ -1483,8 +1483,29 @@ namespace RevokeMsgPatcher
                             new CommonModifyInfo
                             {
                                 Name="Weixin.dll",
-                                StartVersion="4.1.12.0",
+                                StartVersion="4.1.12.65535",
                                 EndVersion="",
+                                ReplacePatterns = new List<ReplacePattern>
+                                {
+                                    new ReplacePattern
+                                    {
+                                        Search = ByteUtil.HexStringToByteArray("90 48 89 86 48 02 00 00"),
+                                        Replace = ByteUtil.HexStringToByteArray("90 48 29 86 48 02 00 00"),
+                                        Category = "防撤回"
+                                    },
+                                    new ReplacePattern
+                                    {
+                                        Search = ByteUtil.HexStringToByteArray("81 FF B7 00 00 00 0F 85"),
+                                        Replace = ByteUtil.HexStringToByteArray("81 FF B7 00 00 00 90 E9"),
+                                        Category = "多开"
+                                    }
+                                }
+                            },
+                            new CommonModifyInfo
+                            {
+                                Name="Weixin.dll",
+                                StartVersion="4.1.12.0",
+                                EndVersion="4.1.12.65535",
                                 ReplacePatterns = new List<ReplacePattern>
                                 {
                                     new ReplacePattern

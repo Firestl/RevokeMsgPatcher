@@ -24,3 +24,5 @@ bld/
 Temp/
 /packages/
 .idea
+# DLL backup for reverse engineering analysis
+backupDLL/

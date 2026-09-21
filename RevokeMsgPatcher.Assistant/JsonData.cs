@@ -17,7 +17,7 @@ namespace RevokeMsgPatcher
             {
                 Apps = AppConfig(),
                 LatestVersion = "2.1",
-                PatchVersion = 20260919,
+                PatchVersion = 20260921,
                 Notice = "",
                 NoticeUrl = "",
             };
@@ -1495,8 +1495,8 @@ namespace RevokeMsgPatcher
                                     },
                                     new ReplacePattern
                                     {
-                                        Search = ByteUtil.HexStringToByteArray("89 C7 B9 02 00 00 00 E8 3F 3F 3F 3F 81 FF B7 00 00 00 0F 85"),
-                                        Replace = ByteUtil.HexStringToByteArray("89 C7 B9 02 00 00 00 E8 3F 3F 3F 3F 81 FF B7 00 00 00 90 E9"),
+                                        Search = ByteUtil.HexStringToByteArray("81 FF B7 00 00 00 0F 85 3F 3F 3F 3F 48 89 F1 FF 15 3F 3F 3F 3F 0F 57 C0"),
+                                        Replace = ByteUtil.HexStringToByteArray("81 FF B7 00 00 00 90 E9 3F 3F 3F 3F 48 89 F1 FF 15 3F 3F 3F 3F 0F 57 C0"),
                                         Category = "多开"
                                     }
                                 }
